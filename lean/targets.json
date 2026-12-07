@@ -9,5 +9,36 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261206-165902-3BA5-DDMOGMinimumOrnamentCycleCount",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer cycle length $L\\ge3$ and attachment-site count $s\\ge1$, determine the least positive integer $p$ for which the disjoint union of $p$ directed $L$-cycles is an $s$-node ornament. Give a uniform exact answer that also identifies the pairs $(L,s)$ for which no such ornament exists.",
+          "title": "Minimum number of directed cycles in an ornament",
+          "value": "The formal target asks for one total computable function giving the exact minimum on all feasible inputs and identifying every infeasible input. A returned count must be attained and every smaller count must be infeasible."
+        },
+        "zh": {
+          "statement": "对每个整数圈长 $L\\ge3$ 与附接点数 $s\\ge1$，求使 $p$ 个彼此顶点不交的有向 $L$ 圈组成 $s$ 点饰图的最小正整数 $p$。给出适用于所有参数的精确判定，同时指出哪些 $(L,s)$ 不存在这样的饰图。",
+          "title": "组成饰图所需的最少有向圈数",
+          "value": "形式目标要求一个全可计算函数，对每个有解的输入给出精确最小值，并判定所有无解的输入。返回的圈数须能达到，所有更小的圈数均不可行。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roza Aceska",
+          "McKailyn Lort",
+          "Allison Ripperger",
+          "Zach Wilcher"
+        ],
+        "locator": "Question 1.9, Definitions 1.4–1.5 and Theorem 1.7",
+        "path": "README.md",
+        "prior_credit": "Aceska, Lort, Ripperger and Wilcher settle the one-site slice in Proposition 2.5 and Corollary 2.6 and give other constructions in Section 2. At the cited TrureTuring revision the least count at length four is s for every positive s. At five sites the least counts for lengths three, four, five and six are seven, five, four and four.",
+        "revision": "c7705feaa0efb6cc74c42530d7971d99ff14c986",
+        "sha256": "f0f46074787d9272ca0e70287a1474a09ec0dc9fbd82cd37154a5d5f3c0d25cc"
+      },
+      "state": "preparing",
+      "target_digest": "04701998802c0e159c9bef3fe49b66eda9e5affdc2c442df404bdacd909f4966"
+    }
+  }
 }
