@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At L = 3 the two neighbors are distinct. At L = 0 the position type is empty and the feasibility guard excludes it.",
+      "clause": "directed-cycles",
+      "conclusion": "These positions and directed successor arcs represent all p disjoint directed L-cycles up to cycle indexing and choice of starting vertices.",
+      "definitions": "Position is Fin p times Fin L. The two operations preserve the cycle index and take the positions one step backward and forward modulo L.",
+      "dependencies": "Uses Fin, products and Nat.mod_lt. The finite simple orientation assumption comes from the start of paper §1.1.",
+      "hypotheses": "Question 1.9 has L ≥ 3. A candidate count is positive because the disjoint empty union has no attachment vertices and s ≥ 1.",
+      "nonvacuity": "At L = 4 and p = 1 there are four positions. The compiled examples check the wraparound edges between positions zero and three.",
+      "quantifiers": "For each candidate count p and length L, every pair of a cycle index and a cyclic position is a vertex.",
+      "scope_and_credit": "The arrow notation in Question 1.9 denotes directed cycles, as instantiated by the directed cyclic edge lists in §2, including Theorem 2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive s and the occupied magnitude bounds imply n ≥ s, so the existential n cannot use an empty base for a feasible instance.",
+      "clause": "consecutive-labels",
+      "conclusion": "Subtracting n+1 from a paper ornament labeling recovers e. Taking an edgeless base of order n is permitted by the paragraph after Definition 1.2.",
+      "definitions": "The equivalence enumerates the offsets from zero to pL−1. Adding n+1 gives every ornament label in the single consecutive block exactly once.",
+      "dependencies": "The encoding uses Nat and Int labels and an Equiv of finite types. Every order admits an edgeless DDM base.",
+      "hypotheses": "Definition 1.5 says “there exists a bijective labeling $h:V(\\overset{\\rightarrow}{H})\\rightarrow\\{n+1,\\cdots,n+|{V(\\overset{\\rightarrow}{H})}|\\}$”. The base keeps its original consecutive labeling under its equation (1).",
+      "nonvacuity": "For the four-cycle example the order-one base uses label 1 and the four offsets give labels 2, 3, 4 and 5.",
+      "quantifiers": "After fixing L, s and p, feasibility chooses an order n and one equivalence e for the entire disjoint union.",
+      "scope_and_credit": "Definition 1.5 credits [2] for the attachment definition. The question quantifies over possible bases as the paragraph following Definition 1.5 explains.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal predecessor and successor would require L to divide 2, which the L ≥ 3 guard excludes. Therefore every cycle position has nonzero weight.",
+      "clause": "internal-weight",
+      "conclusion": "Subtracting the two labels cancels the common n, so weight uses label 0 and retains the exact signed weight of the n-shifted labeling.",
+      "definitions": "Definition 1.1 reads “Here $N^{+}(v)$ and $N^{-}(v)$ respectively denote the incoming and outgoing neighborhoods of $v$ in $\\overset{\\rightarrow}{G}$.” and subtracts the outgoing-neighbor sum from the incoming-neighbor sum.",
+      "dependencies": "The weight is computed in Int so negative classes are retained. Modular predecessor and successor act within each cycle.",
+      "hypotheses": "On each directed cycle there is one incoming and one outgoing neighbor. The cycle length guard and the bijection make their labels distinct.",
+      "nonvacuity": "The square labeling in cyclic order 2, 4, 3, 5 gives weights 1, −1, −1, 1 by direct substitution.",
+      "quantifiers": "Each vertex of every cycle contributes one signed weight to the same attachment calculation.",
+      "scope_and_credit": "Definition 1.1 fixes the incoming-minus-outgoing convention. The change of label origin is an algebraic cancellation within an ornament.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero corresponds to no cross arc in the unshifted sum. A base label unused by the ornament adds no attachment site.",
+      "clause": "attachment-sites",
+      "conclusion": "The image under natAbs identifies both signs for the same site, and erase 0 gives exactly the labels touched by cross arcs. Feasible requires card = s.",
+      "definitions": "Definition 1.5 specifies “exactly $s$ vertices in $\\overset{\\rightarrow}{G}$ are adjacent to vertices in $\\overset{\\rightarrow}{H}$.” and each such vertex is uniquely indexed by its base label.",
+      "dependencies": "Uses Finset.univ, image, erase, card and Int.natAbs, along with uniqueness of consecutive base labels.",
+      "hypotheses": "The unshifted domain in Definition 1.4 requires every nonzero magnitude to be among the base labels.",
+      "nonvacuity": "One directed four-cycle with label order 2, 4, 3, 5 uses both signs of magnitude one and produces the singleton site set.",
+      "quantifiers": "The finite image ranges over all ornament positions. Each distinct positive weight magnitude contributes one site.",
+      "scope_and_credit": "Definition 1.5 counts distinct base vertices. Arc multiplicity and the number of ornament vertices do not enter the site count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At absent positive magnitudes both sums are zero. At zero the equality is reflexive. Each ornament vertex has exactly one cross arc in this domain, so the construction stays simple and oriented.",
+      "clause": "base-label-balance",
+      "conclusion": "Cross arcs cancel each ornament weight and change the base weight at k by sum(+k)−sum(−k). Both the base and combined labeling have constant zero, so the equality is necessary. For sufficiency, add the same arcs to an edgeless consecutively labeled base and every vertex has weight zero.",
+      "definitions": "Definition 1.4 reads “where $E^{i}=\\{v_{i}u:u\\in V_{h}^{-i-k}(\\overrightarrow{H})\\}$ and $E^{-i}=\\{uv_{i}:u\\in V_{h}^{i+k}(\\overrightarrow{H})\\}$”. At shift zero a vertex with weight +k points to base label k and a vertex with weight −k receives an arc from it.",
+      "dependencies": "The original §1.1 states that the magic constant is zero. Summing label(v)·weight(v) cancels the two contributions of each arc, and the sum of positive labels then forces zero for each nonempty DDM graph.",
+      "hypotheses": "Definition 1.5 uses the unshifted sum. Theorem 1.7 requires the maximum magnitude at most n and says “for every $0\\leq i\\leq k$, $\\displaystyle\\sum_{v\\in V_{h}^{i}(\\overrightarrow{H})}h(v)=\\sum_{v\\in V_{h}^{-i}(\\overrightarrow{H})}h(v)$”.",
+      "nonvacuity": "At (L,s,p,n) = (4,1,1,1), the magnitude-one sums are 7 on each side. This equality and feasibility compiled with the frozen Target.lean.",
+      "quantifiers": "For a single labeling witness, every occupied positive k independently satisfies k ≤ n and equality of the two signed class sums.",
+      "scope_and_credit": "Theorem 1.7 attributes the sufficient balance test to [1]. Necessity follows directly by evaluating the unshifted cross arcs in Definition 1.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is rejected by Feasible before minimizing. An impossible input must give none. Inputs outside the bounds can be filled arbitrarily by a computable guard.",
+      "clause": "exact-minimum",
+      "conclusion": "The some branch requires feasibility at p and infeasibility at every smaller q. The none branch excludes every p. Every correct uniform effective exact determination therefore supplies a witness, and a witness computes the answer on every valid input.",
+      "definitions": "Question 1.9 reads “Question 1.9. Given integers $L\\geq 3$ and $s\\geq 1$, what is the minimal $p$ such that $p\\overset{\\rightarrow}{C_{L}}$ is an $s$-node ornament?”. Option Nat gives either the proposed count or the no-count result.",
+      "dependencies": "Mathlib Computable is Partrec of a total function. Classical selection of pointwise minima does not by itself establish Computable.",
+      "hypotheses": "Only inputs with L ≥ 3 and s ≥ 1 have correctness obligations. The function has Mathlib Computable on its entire encoded input type.",
+      "nonvacuity": "The compiled square instance forces some 1. Proposition 2.5 excludes all p for s = 1 and L ≠ 4, so those instances force none.",
+      "quantifiers": "One total function is chosen before universally quantifying L and s. The q in the some branch and p in the none branch both range over all naturals.",
+      "scope_and_credit": "Aceska, Lort, Ripperger and Wilcher ask for the minimum, with no specified formula or complexity bound. Uniform effective exact determination is the explicit frozen interpretation. Negation would assert failure of uniform computability.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b1d84e0578b2618e09200327054e3c1e5707d6586632ebc53e7edbf341bff376",
+  "repository": "lean4human/L4H-20261206-165902-3BA5-DDMOGMinimumOrnamentCycleCount",
+  "reviewer_operation": "site-review-QFUkRhL8_oG0T3dQUZz4SdHwwbNiJnUcG3_saOTK8cc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read arXiv:2611.10196v1 at Question 1.9 and followed its ornament definition through §1.1. Question 1.9. Given integers $L\\geq 3$ and $s\\geq 1$, what is the minimal $p$ such that $p\\overset{\\rightarrow}{C_{L}}$ is an $s$-node ornament? The frozen English and Chinese readings retain both input bounds, the disjoint directed cycles and the least count. The site requirement follows Definition 1.5 and is realized through Definition 1.4 at zero shift. Theorem 1.7 gives the sufficient sign-class condition, and the change in weight at each consecutively labeled base vertex gives necessity. The feasibility model retains all bases by the equivalence with an edgeless base of the witnessed order. The two option branches cover attainment and all smaller counts, plus every infeasible input, under one total computable function. Section 2 resolves some parameter ranges and §4 introduces a separate generalized attachment. Neither fixes another condition on Question 1.9.",
+  "source_digest": "f0f46074787d9272ca0e70287a1474a09ec0dc9fbd82cd37154a5d5f3c0d25cc",
+  "target_id": "proposition"
+}

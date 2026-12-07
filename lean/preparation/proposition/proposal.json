@@ -1,0 +1,108 @@
+{
+  "clauses": [
+    {
+      "excerpt": "the disjoint union of $p$ directed $L$-cycles",
+      "id": "directed-cycles",
+      "lean_fragment": "abbrev DDMOGOrnamentCycles.Position (p L : ℕ) := Fin p × Fin L\n\nopen DDMOGOrnamentCycles\n\ndef DDMOGOrnamentCycles.predecessor {p L : ℕ} (x : Position p L) : Position p L :=\n  (x.1, ⟨(x.2.val + L - 1) % L, Nat.mod_lt _ (Nat.zero_lt_of_lt x.2.isLt)⟩)\n\ndef DDMOGOrnamentCycles.successor {p L : ℕ} (x : Position p L) : Position p L :=\n  (x.1, ⟨(x.2.val + 1) % L, Nat.mod_lt _ (Nat.zero_lt_of_lt x.2.isLt)⟩)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The finite DDM base and its order $n$ may vary. Its labels are $1,\\ldots,n$, and the cycle vertices are bijectively labeled by $n+1,\\ldots,n+pL$.",
+      "id": "consecutive-labels",
+      "lean_fragment": "/-- Each ornament label is the base order plus a distinct offset from one to pL. -/\ndef DDMOGOrnamentCycles.label {p L : ℕ} (n : ℕ) (e : Position p L ≃ Fin (p * L)) (x : Position p L) : ℤ :=\n  (n : ℤ) + (e x).val + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each nonzero cycle-vertex weight is the label of the predecessor minus the label of the successor.",
+      "id": "internal-weight",
+      "lean_fragment": "def DDMOGOrnamentCycles.weight {p L : ℕ} (e : Position p L ≃ Fin (p * L)) (x : Position p L) : ℤ :=\n  label 0 e (predecessor x) - label 0 e (successor x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "There must be exactly $s$ distinct occupied magnitudes.",
+      "id": "attachment-sites",
+      "lean_fragment": "def DDMOGOrnamentCycles.sites {p L : ℕ} (e : Position p L ≃ Fin (p * L)) : Finset ℕ :=\n  (Finset.univ.image fun x => (weight e x).natAbs).erase 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its absolute value must be a base label, and the positive and negative sign classes at each occupied magnitude must have equal sums of ornament labels.",
+      "id": "base-label-balance",
+      "lean_fragment": "def DDMOGOrnamentCycles.signedLabelSum {p L : ℕ} (n : ℕ) (e : Position p L ≃ Fin (p * L))\n    (weightValue : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => weight e x = weightValue), label n e x\n\n/-- The base may be edgeless. At base label k the cross arcs preserve weight zero\n    exactly when the ornament label sums at internal weights k and -k agree. -/\ndef DDMOGOrnamentCycles.Feasible (L s p : ℕ) : Prop :=\n  3 ≤ L ∧ 0 < s ∧ 0 < p ∧\n    ∃ (n : ℕ) (e : Position p L ≃ Fin (p * L)),\n      (sites e).card = s ∧\n      ∀ k ∈ sites e, k ≤ n ∧ signedLabelSum n e k = signedLabelSum n e (-(k : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each integer cycle length $L\\ge3$ and attachment-site count $s\\ge1$, determine the least positive integer $p$ for which the disjoint union of $p$ directed $L$-cycles is an $s$-node ornament. Give a uniform exact answer that also identifies the pairs $(L,s)$ for which no such ornament exists.",
+      "id": "exact-minimum",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∃ minimumCount : ℕ × ℕ → Option ℕ,\n    Computable minimumCount ∧\n    ∀ L s : ℕ, 3 ≤ L → 1 ≤ s →\n      match minimumCount (L, s) with\n      | some p =>\n          DDMOGOrnamentCycles.Feasible L s p ∧\n            ∀ q : ℕ, q < p → ¬ DDMOGOrnamentCycles.Feasible L s q\n      | none => ∀ p : ℕ, ¬ DDMOGOrnamentCycles.Feasible L s p",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c7705feaa0efb6cc74c42530d7971d99ff14c986",
+  "reading": {
+    "en": {
+      "contribution": "The closed Lean proposition asks for one exact total computable answer. Each feasible output must be attained and minimal, and the other output rules out every count.",
+      "credit": "Roza Aceska, McKailyn Lort, Allison Ripperger and Zach Wilcher pose Question 1.9 in arXiv:2611.10196v1. Proposition 2.5 and Corollary 2.6 settle the one-site case. The cited TrureTuring results treat length four and five sites at lengths three through six.",
+      "motivation": "For fixed cycle length and prescribed attachment count, determine how many equal directed cycles are needed to extend a consecutively labeled difference distance magic graph by an unshifted weighted sum.",
+      "statement": "For each integer cycle length $L\\ge3$ and attachment-site count $s\\ge1$, determine the least positive integer $p$ for which the disjoint union of $p$ directed $L$-cycles is an $s$-node ornament. Give a uniform exact answer that also identifies the pairs $(L,s)$ for which no such ornament exists.",
+      "title": "Minimum number of directed cycles in an ornament"
+    },
+    "zh": {
+      "contribution": "Lean 命题要求一个全可计算函数。返回圈数时须证实该值能够达到并排除所有更小值，返回无解时须排除所有圈数。",
+      "credit": "Roza Aceska、McKailyn Lort、Allison Ripperger 与 Zach Wilcher 在 arXiv:2611.10196v1 提出问题 1.9。命题 2.5 与推论 2.6 回答单附接点情形。所引 TrureTuring 声明覆盖圈长四及五附接点时圈长三至六的情形。",
+      "motivation": "给定共同圈长和附接点数，求通过无平移带权和扩展差值距离幻定向基图所需的最少有向圈数。",
+      "statement": "对每个整数圈长 $L\\ge3$ 与附接点数 $s\\ge1$，求使 $p$ 个彼此顶点不交的有向 $L$ 圈组成 $s$ 点饰图的最小正整数 $p$。给出适用于所有参数的精确判定，同时指出哪些 $(L,s)$ 不存在这样的饰图。",
+      "title": "组成饰图所需的最少有向圈数"
+    }
+  },
+  "repository": "lean4human/L4H-20261206-165902-3BA5-DDMOGMinimumOrnamentCycleCount",
+  "review_scope": {
+    "boundary_cases": "L = 3 is included. L < 3 and s = 0 are outside the requested input domain. The p = 0 guard excludes the empty ornament, and erase 0 is correct because zero never attaches in the unshifted sum. Impossible inputs are represented by none.",
+    "correspondence": {
+      "conclusion": "The target returns some p exactly with attainment and universal exclusion of smaller counts, or none with universal exclusion of any count, by one total computable function.",
+      "correspondence": "Number the cycles and rotate each to a starting position, then subtract n+1 from the ornament labels. A valid unshifted sum gives precisely the occupied magnitudes ≤ n and zero signed sum difference at every site. Conversely realize the same witness on the edgeless order-n base and apply the cross arcs to the matching signed classes. This proves both directions.",
+      "definitions": "Definitions 1.1, 1.2, 1.4 and 1.5 give signed weights, DDM labeling, unshifted weighted attachment and the exact count of distinct base attachment vertices. Positions, label, weight, sites and signedLabelSum encode these definitions.",
+      "hypotheses": "For every L ≥ 3 and s ≥ 1, the candidate p is positive and its base order and labeling are existential. The base is finite, with positive consecutive labels. The weighted sum is the unshifted instance in Definition 1.5.",
+      "reviewer": "site-review-QFUkRhL8_oG0T3dQUZz4SdHwwbNiJnUcG3_saOTK8cc",
+      "scope": "Question 1.9 in its full length and site domains, minimizing the cycle count. The explicit formal interpretation is uniform effective exact determination, with no prescribed runtime or formula.",
+      "source_statement": "Question 1.9. Given integers $L\\geq 3$ and $s\\geq 1$, what is the minimal $p$ such that $p\\overset{\\rightarrow}{C_{L}}$ is an $s$-node ornament? This is in §1.2, PDF p. 4, HTML #S1.Thmtheorem9, of arXiv:2611.10196v1."
+    },
+    "dependencies": "Lean imports Mathlib.Computability.Partrec, Mathlib.Data.Fintype.BigOperators and Mathlib.Data.Fintype.Prod at 56a005855ea17e0b0958f73ec801ae140b0a1679. The paper's balance test supports the model. TrureTuring entries are literature for parameter slices.",
+    "domains": "Natural L, s and p represent the positive integer domains after the guards. The base order n ranges over naturals and the occupied labels force n ≥ s. The ornament positions are finite and the signs and label sums are integers.",
+    "nonvacuity": "Independently elaborated the frozen target under Lean 4.35.0 and compiled the order-one square witness, equality of the signed sums at 7, wraparound neighbors and guard exclusions. The source independently supplies infeasible inputs through Proposition 2.5.",
+    "preparer": "site-publication-c7705feaa0efb6cc74c42530d7971d99ff14c986",
+    "reviewer": "site-review-QFUkRhL8_oG0T3dQUZz4SdHwwbNiJnUcG3_saOTK8cc",
+    "source_sha256": "f0f46074787d9272ca0e70287a1474a09ec0dc9fbd82cd37154a5d5f3c0d25cc",
+    "target_digest": "04701998802c0e159c9bef3fe49b66eda9e5affdc2c442df404bdacd909f4966"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roza Aceska",
+      "McKailyn Lort",
+      "Allison Ripperger",
+      "Zach Wilcher"
+    ],
+    "locator": "Question 1.9, Definitions 1.4–1.5 and Theorem 1.7",
+    "path": "README.md",
+    "prior_credit": "Aceska, Lort, Ripperger and Wilcher settle the one-site slice in Proposition 2.5 and Corollary 2.6 and give other constructions in Section 2. At the cited TrureTuring revision the least count at length four is s for every positive s. At five sites the least counts for lengths three, four, five and six are seven, five, four and four.",
+    "revision": "c7705feaa0efb6cc74c42530d7971d99ff14c986",
+    "sha256": "f0f46074787d9272ca0e70287a1474a09ec0dc9fbd82cd37154a5d5f3c0d25cc"
+  },
+  "source_digest": "f0f46074787d9272ca0e70287a1474a09ec0dc9fbd82cd37154a5d5f3c0d25cc",
+  "sources": {
+    "README.md": {
+      "sha256": "f0f46074787d9272ca0e70287a1474a09ec0dc9fbd82cd37154a5d5f3c0d25cc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Computability.Partrec\nimport Mathlib.Data.Fintype.BigOperators\nimport Mathlib.Data.Fintype.Prod\n\n/-!\nAceska, Lort, Ripperger and Wilcher, arXiv:2611.10196v1, Question 1.9.\nThe balanced-weight model follows Definitions 1.4–1.5 and Theorem 1.7.\n-/\n\nopen scoped BigOperators\n\nabbrev DDMOGOrnamentCycles.Position (p L : ℕ) := Fin p × Fin L\n\nopen DDMOGOrnamentCycles\n\ndef DDMOGOrnamentCycles.predecessor {p L : ℕ} (x : Position p L) : Position p L :=\n  (x.1, ⟨(x.2.val + L - 1) % L, Nat.mod_lt _ (Nat.zero_lt_of_lt x.2.isLt)⟩)\n\ndef DDMOGOrnamentCycles.successor {p L : ℕ} (x : Position p L) : Position p L :=\n  (x.1, ⟨(x.2.val + 1) % L, Nat.mod_lt _ (Nat.zero_lt_of_lt x.2.isLt)⟩)\n\n/-- Each ornament label is the base order plus a distinct offset from one to pL. -/\ndef DDMOGOrnamentCycles.label {p L : ℕ} (n : ℕ) (e : Position p L ≃ Fin (p * L)) (x : Position p L) : ℤ :=\n  (n : ℤ) + (e x).val + 1\n\ndef DDMOGOrnamentCycles.weight {p L : ℕ} (e : Position p L ≃ Fin (p * L)) (x : Position p L) : ℤ :=\n  label 0 e (predecessor x) - label 0 e (successor x)\n\ndef DDMOGOrnamentCycles.sites {p L : ℕ} (e : Position p L ≃ Fin (p * L)) : Finset ℕ :=\n  (Finset.univ.image fun x => (weight e x).natAbs).erase 0\n\ndef DDMOGOrnamentCycles.signedLabelSum {p L : ℕ} (n : ℕ) (e : Position p L ≃ Fin (p * L))\n    (weightValue : ℤ) : ℤ :=\n  ∑ x ∈ Finset.univ.filter (fun x => weight e x = weightValue), label n e x\n\n/-- The base may be edgeless. At base label k the cross arcs preserve weight zero\n    exactly when the ornament label sums at internal weights k and -k agree. -/\ndef DDMOGOrnamentCycles.Feasible (L s p : ℕ) : Prop :=\n  3 ≤ L ∧ 0 < s ∧ 0 < p ∧\n    ∃ (n : ℕ) (e : Position p L ≃ Fin (p * L)),\n      (sites e).card = s ∧\n      ∀ k ∈ sites e, k ≤ n ∧ signedLabelSum n e k = signedLabelSum n e (-(k : ℤ))\n\n/-- A total computation returns the actual minimum for each valid input,\n    or certifies that no count is feasible. -/\ndef wishpool_target_prop : Prop :=\n  ∃ minimumCount : ℕ × ℕ → Option ℕ,\n    Computable minimumCount ∧\n    ∀ L s : ℕ, 3 ≤ L → 1 ≤ s →\n      match minimumCount (L, s) with\n      | some p =>\n          DDMOGOrnamentCycles.Feasible L s p ∧\n            ∀ q : ℕ, q < p → ¬ DDMOGOrnamentCycles.Feasible L s q\n      | none => ∀ p : ℕ, ¬ DDMOGOrnamentCycles.Feasible L s p\n",
+    "state": "preparing",
+    "target_digest": "04701998802c0e159c9bef3fe49b66eda9e5affdc2c442df404bdacd909f4966"
+  },
+  "target_id": "proposition"
+}
